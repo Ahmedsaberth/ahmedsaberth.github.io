@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نظام التمرين">
+<meta name="theme-color" content="#0E1117">
+<title>نظام التمرين | AHMED SABER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1117;
+  --bg2:#0B1020;
+  --card:#171C26;
+  --card2:#1C2230;
+  --line:#243044;
+  --cyan:#2FD9F5;
+  --cyan-dim:rgba(47,217,245,.14);
+  --yellow:#FFE23D;
+  --white:#F2F6FB;
+  --muted:#8FA0B8;
+  --green:#3DDC97;
+  --red:#FF5D73;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% -5%, rgba(47,217,245,.10), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(20,40,90,.45), transparent 70%);
+  background-attachment:fixed;
+  color:var(--white);
+  min-height:100vh;
+  padding-bottom:140px;
+}
+.en{font-family:'Chakra Petch','Cairo',sans-serif;direction:ltr;unicode-bidi:isolate}
+
+/* ====== Stars ====== */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5}
+.stars i{position:absolute;width:2px;height:2px;background:#bfe9ff;border-radius:50%;
+  -webkit-animation:tw 3s ease-in-out infinite;animation:tw 3s ease-in-out infinite}
+@-webkit-keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
+
+/* ====== Header ====== */
+header{position:relative;z-index:1;text-align:center;padding:calc(34px + env(safe-area-inset-top)) 16px 10px}
+.sb-cover{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:60;background:rgba(14,17,23,.96)}
+.brand{display:inline-block;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:3px;color:var(--bg);background:var(--white);padding:4px 14px;border-radius:4px;
+  -webkit-transform:skewX(-8deg);transform:skewX(-8deg);box-shadow:0 0 0 2px var(--cyan)}
+h1.title{
+  font-weight:900;font-size:clamp(34px,9vw,54px);line-height:1.2;margin-top:14px;
+  color:var(--cyan);
+  text-shadow:0 0 18px rgba(47,217,245,.55),0 0 60px rgba(47,217,245,.25);
+}
+.subtitle{color:var(--muted);font-size:13px;font-weight:600;margin-top:2px}
+
+/* ====== Day tabs ====== */
+.tabs{position:-webkit-sticky;position:sticky;top:env(safe-area-inset-top);z-index:50;
+  background:rgba(14,17,23,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);margin-top:18px}
+.tabs-inner{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:860px;margin:0 auto;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:12px;padding:8px 14px;cursor:pointer;text-align:center;min-width:96px;
+  transition:all .25s ease;font-family:inherit}
+.tab .d{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;display:block;letter-spacing:1px}
+.tab .m{font-size:12px;font-weight:700;display:block;margin-top:1px}
+.tab .pr{display:block;height:3px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.tab .pr b{display:block;height:100%;width:0;background:var(--cyan);transition:width .4s ease}
+.tab.active{background:var(--cyan-dim);border-color:var(--cyan);color:var(--white);
+  box-shadow:0 0 14px rgba(47,217,245,.25)}
+.tab.active .d{color:var(--cyan)}
+
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:18px 16px}
+
+/* ====== Day banner ====== */
+.day-banner{text-align:center;padding:26px 10px 8px}
+.day-banner .en-day{font-family:'Chakra Petch',sans-serif;font-weight:700;
+  font-size:clamp(40px,11vw,64px);letter-spacing:4px;color:var(--cyan);line-height:1;
+  text-shadow:0 0 22px rgba(47,217,245,.5)}
+.day-banner .ar-day{font-size:clamp(22px,6vw,32px);font-weight:900;margin-top:6px}
+.day-banner .meta{color:var(--muted);font-size:13px;font-weight:600;margin-top:6px}
+
+/* ====== Glossary ====== */
+.glossary{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin-top:10px}
+.glossary summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+  padding:14px 16px;font-weight:800;font-size:15px}
+.glossary summary::-webkit-details-marker{display:none}
+.glossary summary .chev{margin-inline-start:auto;color:var(--cyan);transition:-webkit-transform .25s;transition:transform .25s}
+.glossary[open] summary .chev{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
+.g-body{padding:4px 16px 16px;display:grid;gap:10px}
+.g-row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;
+  background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.g-key{font-family:'Chakra Petch',sans-serif;font-weight:700;color:var(--cyan);font-size:13px;
+  border:1px solid rgba(47,217,245,.45);border-radius:8px;text-align:center;padding:6px 4px;letter-spacing:1px}
+.g-txt{font-size:13.5px;line-height:1.9;color:#CBD7E6;font-weight:600}
+.g-txt .hl{color:var(--yellow);font-weight:800}
+
+/* ====== Exercise card ====== */
+.ex-card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:16px;
+  overflow:hidden;position:relative;transition:border-color .3s,box-shadow .3s,opacity .3s}
+.ex-card.done{border-color:rgba(61,220,151,.55);box-shadow:0 0 18px rgba(61,220,151,.12)}
+.ex-card.skipped{opacity:.55}
+.ss-band{display:flex;align-items:center;gap:8px;background:rgba(255,226,61,.08);
+  border-bottom:1px solid rgba(255,226,61,.25);color:var(--yellow);font-weight:800;
+  font-size:12.5px;padding:8px 16px}
+.ex-head{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 6px}
+.ex-num{font-family:'Chakra Petch',sans-serif;font-weight:700;color:var(--bg);background:var(--cyan);
+  min-width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;box-shadow:0 0 12px rgba(47,217,245,.4)}
+.ex-name{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:16.5px;line-height:1.35;
+  color:var(--white);direction:ltr;text-align:left;flex:1;padding-top:4px}
+.ex-muscle{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;font-family:'Cairo',sans-serif;direction:rtl;text-align:left}
+
+
+/* group divider (Arm Day sub-sections) */
+.grp-head{margin:22px 4px 4px;padding:8px 14px;border-radius:10px;
+  background:rgba(47,217,245,.08);border:1px dashed rgba(47,217,245,.4);
+  color:var(--cyan);font-weight:800;font-size:14px;text-align:center;direction:ltr}
+
+/* coaching tip line under stats */
+.tip-line{margin:10px 16px 0;padding:9px 12px;border-radius:10px;font-size:12.5px;
+  font-weight:700;line-height:1.7;color:#FFE9A8;background:rgba(255,226,61,.07);
+  border:1px solid rgba(255,226,61,.22)}
+
+/* video thumbnail */
+.ex-video{display:block;position:relative;margin:12px 16px 2px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);background:#000;text-decoration:none;
+  -webkit-transition:border-color .25s,box-shadow .25s;transition:border-color .25s,box-shadow .25s}
+.ex-video:active{border-color:var(--cyan);box-shadow:0 0 16px rgba(47,217,245,.25)}
+.ex-video img{display:block;width:100%;height:190px;object-fit:cover;opacity:.9}
+.ex-video .play{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;
+  border-radius:50%;background:rgba(14,17,23,.72);border:2px solid var(--cyan);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 22px rgba(47,217,245,.5)}
+.ex-video .play:after{content:"";display:block;width:0;height:0;margin-inline-start:5px;
+  border-top:11px solid transparent;border-bottom:11px solid transparent;
+  border-inline-start:18px solid var(--cyan)}
+.ex-video .yt{position:absolute;top:8px;inset-inline-end:8px;background:rgba(14,17,23,.8);
+  color:#fff;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:10px;
+  letter-spacing:1px;padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.ex-video .yt b{color:#FF4E45}
+.vid-hint{display:flex;align-items:center;gap:7px;margin:8px 16px 0;color:var(--cyan);
+  font-size:12.5px;font-weight:800}
+.vid-hint .tri{display:inline-block;width:0;height:0;border-top:6px solid transparent;
+  border-bottom:6px solid transparent;border-inline-end:9px solid var(--cyan)}
+
+/* stat strip — like the PDF table */
+.stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-top:10px;background:rgba(11,16,32,.45)}
+.stat{flex:1 1 0;min-width:72px;text-align:center;padding:10px 4px;position:relative}
+.stat + .stat:before{content:"";position:absolute;inset-inline-start:0;top:20%;height:60%;width:1px;background:var(--line)}
+.stat .k{font-family:'Chakra Petch',sans-serif;color:var(--cyan);font-weight:700;font-size:11px;letter-spacing:1.5px}
+.stat .v{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:15px;margin-top:2px}
+.stat .v.ss{font-size:12px;color:var(--yellow)}
+
+/* set logger */
+.sets-wrap{padding:12px 16px 16px}
+.sets-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.set-row{display:grid;grid-template-columns:40px 1fr 1fr 44px;gap:8px;margin-bottom:8px;align-items:center}
+.set-idx{font-family:'Chakra Petch',sans-serif;font-weight:700;color:var(--cyan);text-align:center;font-size:14px}
+.set-row input{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--white);
+  border-radius:10px;padding:9px 10px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;
+  text-align:center;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.set-row input:focus{border-color:var(--cyan)}
+.set-row input::-webkit-input-placeholder{color:#54637c;font-family:'Cairo',sans-serif;font-size:12px}
+.set-row input::placeholder{color:#54637c;font-family:'Cairo',sans-serif;font-size:12px}
+.set-ok{width:44px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--muted);font-size:16px;cursor:pointer;transition:all .2s}
+.set-ok.on{background:rgba(61,220,151,.15);border-color:var(--green);color:var(--green)}
+.prev-line{font-size:11.5px;color:var(--muted);font-weight:700;margin:2px 0 10px}
+.prev-line b{color:var(--cyan);font-family:'Chakra Petch',sans-serif}
+.pr-flash{display:none;margin:4px 0 8px;font-weight:900;color:var(--yellow);font-size:13.5px;
+  text-shadow:0 0 14px rgba(255,226,61,.5)}
+.pr-flash.show{display:block;-webkit-animation:pop .5s ease;animation:pop .5s ease}
+@-webkit-keyframes pop{0%{-webkit-transform:scale(.7);opacity:0}100%{-webkit-transform:scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* card actions */
+.ex-actions{display:flex;gap:8px;padding:0 16px 16px}
+.btn{flex:1;border-radius:12px;padding:11px 8px;font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;
+  cursor:pointer;border:1px solid var(--line);background:var(--bg2);color:var(--white);transition:all .2s}
+.btn:active{-webkit-transform:scale(.97);transform:scale(.97)}
+.btn-rest{border-color:rgba(47,217,245,.5);color:var(--cyan)}
+.btn-done.on{background:rgba(61,220,151,.15);border-color:var(--green);color:var(--green)}
+.btn-skip{flex:0 0 auto;padding:11px 14px;color:var(--muted)}
+.btn-skip.on{border-color:var(--red);color:var(--red)}
+
+/* ====== Rest timer bar ====== */
+.timerbar{position:fixed;left:0;right:0;bottom:0;z-index:100;
+  background:rgba(14,17,23,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  -webkit-transform:translateY(110%);transform:translateY(110%);transition:-webkit-transform .35s ease;transition:transform .35s ease}
+.timerbar.show{-webkit-transform:translateY(0);transform:translateY(0)}
+.tb-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.tb-time{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:30px;color:var(--cyan);
+  min-width:96px;text-align:center;text-shadow:0 0 14px rgba(47,217,245,.4)}
+.tb-bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.tb-bar b{display:block;height:100%;background:-webkit-linear-gradient(left,var(--cyan),#7ef0ff);
+  background:linear-gradient(90deg,var(--cyan),#7ef0ff);width:100%;transition:width 1s linear}
+.tb-label{font-size:11px;color:var(--muted);font-weight:800}
+.tb-x{border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:10px;
+  width:38px;height:38px;font-size:15px;cursor:pointer}
+.quick{display:flex;gap:6px}
+.quick button{border:1px solid rgba(47,217,245,.4);background:transparent;color:var(--cyan);
+  border-radius:8px;padding:6px 9px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:12px;cursor:pointer}
+
+/* day progress header inside main */
+.day-progress{display:flex;align-items:center;gap:10px;margin-top:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.day-progress .txt{font-size:13px;font-weight:800}
+.day-progress .bar{flex:1;height:8px;border-radius:8px;background:var(--bg2);overflow:hidden}
+.day-progress .bar b{display:block;height:100%;width:0;background:-webkit-linear-gradient(left,var(--cyan),var(--green));
+  background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .5s ease}
+.day-progress .pct{font-family:'Chakra Petch',sans-serif;font-weight:700;color:var(--cyan);font-size:14px;min-width:46px;text-align:left}
+
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:28px 16px 10px}
+footer .logo{font-family:'Chakra Petch',sans-serif;font-weight:700;color:var(--white);
+  border:2px solid var(--white);border-radius:6px;display:inline-block;padding:2px 12px;
+  -webkit-transform:skewX(-8deg);transform:skewX(-8deg);letter-spacing:1px;margin-bottom:8px}
+
+
+/* ====== New session ====== */
+.new-session{display:block;width:100%;margin-top:22px;padding:15px 12px;border-radius:14px;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:15px;color:var(--bg);
+  background:-webkit-linear-gradient(left,var(--cyan),#7ef0ff);background:linear-gradient(90deg,var(--cyan),#7ef0ff);
+  border:none;box-shadow:0 0 22px rgba(47,217,245,.3)}
+.new-session:active{-webkit-transform:scale(.98);transform:scale(.98)}
+.ns-hint{text-align:center;color:var(--muted);font-size:12px;font-weight:700;margin-top:8px}
+
+/* ====== History tab ====== */
+.tab-hist{border-color:rgba(255,226,61,.45)}
+.tab-hist .d{color:var(--yellow)}
+.tab-hist .pr b{background:var(--yellow)}
+.tab-hist.active{background:rgba(255,226,61,.12);border-color:var(--yellow);box-shadow:0 0 14px rgba(255,226,61,.25)}
+.tab-hist.active .d{color:var(--yellow)}
+
+/* ====== History page ====== */
+.h-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.h-stats>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.h-stats b{display:block;font-size:26px;color:var(--cyan);font-weight:700}
+.h-stats span{font-size:12px;color:var(--muted);font-weight:700}
+.h-backup{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.h-backup-t{font-weight:800;font-size:14px;margin-bottom:10px}
+.h-backup-b{display:flex;gap:8px}
+.h-backup-n{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:10px;line-height:1.7}
+.h-dayhead{margin:24px 2px 6px;font-weight:900;font-size:15px;color:var(--white);
+  padding-bottom:6px;border-bottom:1px solid var(--line)}
+.h-dayhead .en{color:var(--cyan);letter-spacing:1px}
+.h-card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden;
+  transition:border-color .25s}
+.h-card.open{border-color:rgba(47,217,245,.55)}
+.h-card.empty{opacity:.5}
+.h-top{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:none;
+  color:inherit;font-family:inherit;cursor:pointer;text-align:right}
+.h-top[disabled]{cursor:default}
+.h-info{flex:1;min-width:0}
+.h-name{font-weight:700;font-size:14.5px;text-align:left;direction:ltr}
+.h-sub{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.h-best{text-align:center;min-width:92px;background:rgba(255,226,61,.07);border:1px solid rgba(255,226,61,.3);
+  border-radius:12px;padding:6px 8px}
+.h-best .lbl{font-size:10px;color:var(--yellow);font-weight:800}
+.h-best .val{font-size:22px;font-weight:700;color:var(--white);line-height:1.1}
+.h-best .val small{font-size:11px;color:var(--muted)}
+.h-best .rp{font-size:11px;color:var(--cyan);font-weight:700}
+.h-best .dt{font-size:10px;color:var(--muted);font-weight:700;margin-top:1px}
+.h-none{color:var(--muted);font-size:20px;min-width:40px;text-align:center}
+.h-body{padding:0 14px 14px;border-top:1px dashed var(--line)}
+.h-chart{margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 8px 4px}
+.h-chart-t{font-size:12px;font-weight:800;color:var(--muted);margin:0 4px 6px}
+.h-chart svg{display:block;width:100%;height:170px}
+.h-chart-note{margin-top:12px;font-size:12px;color:var(--muted);font-weight:700;text-align:center;
+  background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:12px}
+.h-rows{margin-top:10px;display:grid;gap:6px}
+.h-row{display:grid;grid-template-columns:78px 1fr 30px;gap:8px;align-items:center;background:var(--bg2);
+  border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}
+.h-row .d{color:var(--cyan);font-weight:700;font-size:12px}
+.h-row .s{font-weight:600;color:var(--white);text-align:left;direction:ltr;overflow-wrap:anywhere}
+.h-row.now{border-color:rgba(255,226,61,.4)}
+.h-row.now .d{color:var(--yellow);font-family:'Cairo',sans-serif;font-weight:800}
+.h-del{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;
+  color:var(--muted);cursor:pointer;font-size:12px}
+.h-del:active{border-color:var(--red);color:var(--red)}
+
+/* ====== Toast ====== */
+.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));z-index:200;-webkit-transform:translate(-50%,-150%);transform:translate(-50%,-150%);
+  background:var(--card2);border:1px solid var(--cyan);color:var(--white);font-weight:800;font-size:13.5px;
+  padding:10px 18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:-webkit-transform .35s ease;transition:transform .35s ease;
+  max-width:90vw;text-align:center}
+.toast.show{-webkit-transform:translate(-50%,0);transform:translate(-50%,0)}
+
+/* ====== PWA install hint ====== */
+.install-tip{display:none;max-width:860px;margin:14px auto 0;position:relative;z-index:1;
+  background:rgba(47,217,245,.08);border:1px solid rgba(47,217,245,.45);border-radius:14px;
+  padding:12px 44px 12px 14px;font-size:13px;font-weight:700;line-height:1.8;text-align:right}
+.install-tip.show{display:block}
+.install-tip b{color:var(--cyan)}
+.install-tip .x{position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--muted);cursor:pointer}
+.install-tip .go{margin-top:8px;display:none}
+.install-tip.android .go{display:block}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior-y:none}
+input{-webkit-user-select:text;user-select:text}
+
+@media (max-width:480px){
+  .stat{min-width:64px}
+  .g-row{grid-template-columns:80px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{-webkit-animation:none!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="sb-cover"></div>
+<div class="stars" id="stars"></div>
+
+<header>
+  <span class="brand en">AHMED SABER</span>
+  <h1 class="title">نظام التمرين</h1>
+  <div class="subtitle">٦ أيام في الأسبوع • سجّل أوزانك وتقدّمك من الموبايل</div>
+  <div class="install-tip" id="installTip">
+    <button class="x" id="installX">✕</button>
+    📲 <b>ثبّت التطبيق على الشاشة الرئيسية:</b><br>
+    <span id="installTxt">اضغط زر المشاركة <b>⬆️</b> جنب شريط العنوان ← اختار <b>«إضافة إلى الشاشة الرئيسية»</b></span>
+    <button class="btn go" id="installGo">تثبيت التطبيق</button>
+  </div>
+</header>
+
+<nav class="tabs"><div class="tabs-inner" id="tabs"></div></nav>
+
+<main>
+ <div id="dayView">
+  <details class="glossary" id="glossary">
+    <summary>📌 ملاحظات هامة قبل التمرين <span class="chev">▼</span></summary>
+    <div class="g-body">
+      <div class="g-row"><div class="g-key">SETS</div><div class="g-txt">عدد المجاميع الفعّالة أو الحجم التدريبي لكل تمرين.</div></div>
+      <div class="g-row"><div class="g-key">REPS</div><div class="g-txt">العدّات لكل مجموعة في كل تمرين.</div></div>
+      <div class="g-row"><div class="g-key">REST</div><div class="g-txt">وقت الراحة بين المجاميع في كل تمرين.</div></div>
+      <div class="g-row"><div class="g-key">TEMPO</div><div class="g-txt">السرعة أو الرتم في كل عدّة، وبيتحسب من الشمال لليمين: العدّة السلبية – الثبات في الاستطالة – العدّة الإيجابية – الثبات في الانقباض.<br><span class="hl">مثال: تمرين البايسبس بالدمبل <span class="en">3:1:1:0</span></span> — هتنزل بالوزن في ٣ ثواني، تثبت في الاستطالة ١ ثانية، تطلع في ١ ثانية، ومفيش ثبات في الانقباض.</div></div>
+      <div class="g-row"><div class="g-key">RIR</div><div class="g-txt">مقياس شدة التمرين قبل الفشل العضلي، أو المعروف بعدّات الاحتياط.<br><span class="hl">مثال: البنش بريس <span class="en">RIR 2</span></span> — هتعمل التمرين لحد ما يفضل عندك عدّتين في الاحتياط؛ لو بتقدر تعمل ١٠ عدّات هتعمل ٨ وتسيب ٢.</div></div>
+      <div class="g-row"><div class="g-key">SUPER SET</div><div class="g-txt">أسلوب تدريبي بتنتقل فيه بسرعة من تمرين لتمرين تاني <span class="hl">من غير راحة بين التمرينين</span>، وبعد ما تخلص الاتنين تاخد راحة قصيرة قبل المجموعة الجاية.</div></div>
+    </div>
+  </details>
+
+  <div class="day-banner">
+    <div class="en-day en" id="dayEn">DAY 1</div>
+    <div class="ar-day" id="dayAr">دفع</div>
+    <div class="meta" id="dayMeta"></div>
+  </div>
+
+  <div class="day-progress">
+    <span class="txt">إنجاز اليوم</span>
+    <div class="bar"><b id="dayBarFill"></b></div>
+    <span class="pct en" id="dayPct">0%</span>
+  </div>
+
+  <div id="exList"></div>
+
+  <button class="new-session" id="newSession">🔄 جلسة جديدة — احفظ تمرين النهارده في السجل</button>
+  <div class="ns-hint">بيحفظ الأوزان اللي كتبتها بتاريخ النهارده ويفضّي الخانات للمرة الجاية</div>
+ </div>
+
+ <div id="histView" style="display:none">
+  <div class="day-banner">
+    <div class="en-day en">LOG</div>
+    <div class="ar-day">سجل المجاميع</div>
+    <div class="meta">أقصى وزن وصلته في كل تمرين • اضغط على التمرين لعرض الرسم البياني والجلسات</div>
+  </div>
+  <div class="h-stats" id="hStats"></div>
+  <div class="h-backup">
+    <div class="h-backup-t">💾 نسخة احتياطية</div>
+    <div class="h-backup-b">
+      <button class="btn" id="btnExport">⬇️ تصدير البيانات</button>
+      <button class="btn" id="btnImport">⬆️ استيراد نسخة</button>
+    </div>
+    <div class="h-backup-n">البيانات محفوظة في المتصفح بس — صدّرها كل فترة عشان لو مسحت بيانات المتصفح أو غيّرت الموبايل متضيعش.</div>
+    <input type="file" id="fileImport" accept=".json,application/json" style="display:none">
+  </div>
+  <div id="histList"></div>
+ </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="logo en">AHMED SABER</div>
+  <div>كل بياناتك بتتحفظ تلقائيًا على جهازك 💾</div>
+</footer>
+
+<div class="timerbar" id="timerbar">
+  <div class="tb-inner">
+    <button class="tb-x" id="tbClose">✕</button>
+    <div style="flex:1">
+      <div class="tb-label" id="tbLabel">راحة</div>
+      <div class="tb-bar"><b id="tbFill"></b></div>
+    </div>
+    <div class="quick">
+      <button data-s="30">30s</button><button data-s="60">60s</button>
+      <button data-s="90">90s</button><button data-s="120">120s</button>
+    </div>
+    <div class="tb-time en" id="tbTime">00:00</div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ====================== DATA (من ملف الـ PDF) ====================== */
+var DAYS=[
+ {en:"DAY 1",ar:"دفع",ex:[
+  {n:"Smith Machine Incline Bench Press",v:"yFQshytandQ",m:"صدر علوي",sets:3,reps:"8 - 12",rpe:9,time:"2 MIN",rest:"3 MIN",restS:180,ss:"next"},
+  {n:"Decline Cable Press",v:"lxHdVzwO98A",m:"صدر سفلي",sets:3,reps:"8 - 12",rpe:9,time:"2 MIN",rest:"3 MIN",restS:180,ss:"prev"},
+  {n:"Flat DB Press",v:"VmB1G1K7v94",m:"صدر",sets:3,reps:"3 - 6",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Smith Machine Seated Shoulder Press",v:"OLqZDUUD2b0",m:"كتف أمامي",sets:4,reps:"6 - 8",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"SA Cable Lateral Raise H-Knee",v:"nMCQuV6HE3A",m:"كتف جانبي",sets:4,reps:"8 - 12",rpe:9,time:"",rest:"2 MIN",restS:120},
+  {n:"Cross-Cable Triceps Extension (U Warmup)",v:"wjNrVUEbx6M",m:"ترايسبس",sets:3,reps:"10 - 15",rpe:8,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Plate Oblique Crunch",v:"unMZPDjMn10",m:"بطن جانبية",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120}
+ ]},
+ {en:"DAY 2",ar:"تمرين الذراعين",sub:"Arm Day — بايسبس / ترايسبس / ساعد",ex:[
+  {n:"Incline Dumbbell Curl",v:"DCe8f6vMe9A",m:"بايسبس",grp:"🔹 Biceps — بايسبس",sets:4,reps:"10",rest:"60 SEC",restS:60,tip:"حافظ على زاوية الميل عشان تشد الرأس الطويلة للعضلة."},
+  {n:"Cable Straight Bar Curl",v:"i2vx6IsNEuo",m:"بايسبس",sets:4,reps:"12",rest:"60 SEC",restS:60,tip:"تحكم في النزول واطلع ببطء."},
+  {n:"Hammer Dumbbell Curl",v:"8XLxfXROrTo",m:"بايسبس / ساعد",sets:3,reps:"10",rest:"60 SEC",restS:60,tip:"مفيدة جدًا للساعد والجزء الخارجي للبايسبس."},
+  {n:"Concentration Curl",v:"ZcU2hN76UyA",m:"بايسبس",sets:3,reps:"12",rest:"45 SEC",restS:45,tip:"اعصر العضلة في الأعلى ثانية كاملة."},
+  {n:"Triceps Pushdown (Straight Bar / Rope)",v:"qHDrQglWgS4",m:"ترايسبس",grp:"🔸 Triceps — ترايسبس",sets:4,reps:"12",rest:"60 SEC",restS:60,tip:"بدّل بين الستريت بار والحبل كل أسبوع."},
+  {n:"Overhead Dumbbell Extension",v:"IJ6J7EKprsc",m:"ترايسبس",sets:3,reps:"10",rest:"60 SEC",restS:60,tip:"بيركّز على الرأس الطويلة للترايسبس."},
+  {n:"Triceps Kickback",v:"TsNoEJGyUw0",m:"ترايسبس",sets:3,reps:"15",rest:"45 SEC",restS:45,tip:"حافظ على المرفق ثابت، واطلع ببطء لحد الانقباض الكامل."},
+  {n:"Wrist Curl",v:"VqN3IEJJ33A",m:"ساعد (كفّين لأعلى)",grp:"💥 Forearms — الساعد",sets:3,reps:"15",rest:"45 SEC",restS:45},
+  {n:"Reverse Wrist Curl",v:"jtQslxR3f0A",m:"ساعد (كفّين لتحت)",sets:3,reps:"15",rest:"45 SEC",restS:45}
+ ]},
+ {en:"DAY 3",ar:"سحب",ex:[
+  {n:"Dumbbell Single Arm Row",v:"pYcpY20QaE8",m:"ظهر",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Upper Back Row Machine",v:"Xt2vuYvnL9E",m:"ظهر علوي",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"NG Cable Lat Pulldown",v:"lmmShS3KLB4",m:"مجنص",sets:3,reps:"10 - 12",rpe:9,time:"1 MIN",rest:"1 MIN",restS:60},
+  {n:"Rear Delt Cable Row",v:"X9HZqdwLG2Y",m:"كتف خلفي",sets:4,reps:"10 - 12",rpe:9,time:"1 MIN",rest:"1 MIN",restS:60},
+  {n:"Bar Biceps Curl",v:"ZQWL7omZh94",m:"بايسبس",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Cable Hammer Curl",v:"vsarApmqJmo",m:"بايسبس / ساعد",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Reverse Biceps Curl",v:"aLFmyOfTqqg",m:"ساعد",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120}
+ ]},
+ {en:"DAY 4",ar:"جزء سفلي 1",ex:[
+  {n:"Hack Squat Machine",v:"0tn5K9NlCfo",m:"رجل أمامية (Quads)",sets:3,reps:"6 - 8",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Ipsilateral Loaded Split Squat",v:"Wcmg-3iHwjQ",m:"رجل",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Glutes Bridge Smith Machine",v:"ADgWjz9i42Y",m:"مؤخرة (Glutes)",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Leg Extension Machine",v:"tTbJBUKnWU8",m:"رجل أمامية (Quads)",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120,ss:"next"},
+  {n:"Seated Leg Curl",v:"ELOCsoDSmrg",m:"رجل خلفية",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120,ss:"prev"},
+  {n:"Seated Hip Abduction Machine",v:"G_8LItOiZ0Q",m:"مقربات خارجية",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Calf Press",v:"IrxfRHGiGE0",m:"سمانة",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120}
+ ]},
+ {en:"DAY 5",ar:"جزء علوي",ex:[
+  {n:"SA Cable Lumbar Row",v:"NwyhyKyFgf4",m:"ظهر",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Chest Fly Machine",v:"eGjt4lk6g34",m:"صدر",sets:2,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Dual Cable Shrugs",v:"ui1M6Il4FT0",m:"ترابيس",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Face-Away Cable Curl",v:"paM4Yo8fo8g",m:"بايسبس",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120,ss:"next"},
+  {n:"Cable Rope Overhead Triceps Extension",v:"mRozZKkGIfg",m:"ترايسبس",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120,ss:"prev"},
+  {n:"Seated DB Lateral Raises",v:"liXVgMd7Fi4",m:"كتف جانبي",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Cable Russian Twists",v:"qp74fl8nPs0",m:"بطن جانبية",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120}
+ ]},
+ {en:"DAY 6",ar:"جزء سفلي 2",ex:[
+  {n:"Dumbbell Lunge",v:"9gglI77Kzq8",m:"رجل",sets:4,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Stiff-Legged Deadlift",v:"1uDiW5--rAE",m:"رجل خلفية",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Glutes Med Cable Kickback",v:"5jJNfIlKTmg",m:"مؤخرة (Glutes)",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Single Leg Extension",v:"82IuSLk5zNc",m:"رجل أمامية (Quads)",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Leg Curl",v:"5xR8tvg4-yM",m:"رجل خلفية",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120},
+  {n:"Machine Thigh Adductor",v:"CjAVezAggkI",m:"مقربات داخلية",sets:3,reps:"8 - 12",rpe:9,time:"",rest:"2 MIN",restS:120},
+  {n:"Standing Machine Calf Raise",v:"GAQ-oohMhog",m:"سمانة",sets:3,reps:"8 - 12",rpe:9,time:"1 MIN",rest:"2 MIN",restS:120}
+ ]}
+];
+
+/* ثبات المفاتيح: كل تمرين له id من اسمه، عشان إضافة/ترتيب الأيام ميلخبطش البيانات */
+DAYS.forEach(function(day){day.ex.forEach(function(ex){
+  ex.id=ex.n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+});});
+
+/* ====================== STATE ====================== */
+var KEY="dc_workout_v1";
+var state=load();
+function load(){
+  var s=null;
+  try{var raw=localStorage.getItem(KEY);if(raw)s=JSON.parse(raw);}catch(e){}
+  if(!s||typeof s!=="object")s={};
+  return normalize(s);
+}
+function normalize(s){
+  s.day=typeof s.day==="number"&&s.day<DAYS.length?s.day:0;
+  s.view=s.view==="hist"?"hist":"day";
+  s.log=s.log||{};s.best=s.best||{};s.lastSession=s.lastSession||{};s.history=s.history||{};
+  if(s.v!==2){ /* ترحيل المفاتيح القديمة d0e1 → id التمرين */
+    ["log","best","lastSession"].forEach(function(bucket){
+      var out={};
+      Object.keys(s[bucket]).forEach(function(k){
+        var m=/^d(\d+)e(\d+)$/.exec(k),ex=m&&DAYS[+m[1]]&&DAYS[+m[1]].ex[+m[2]];
+        if(ex){
+          if(bucket==="log"&&s[bucket][k].sets&&s[bucket][k].sets.length!==ex.sets)return;
+          out[ex.id]=s[bucket][k];
+        }else if(!m){out[k]=s[bucket][k];}
+      });
+      s[bucket]=out;
+    });
+    s.v=2;
+  }
+  return s;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function exKey(d,i){return DAYS[d].ex[i].id;}
+function freshLog(n){var arr=[],j;for(j=0;j<n;j++)arr.push({w:"",r:"",ok:false});return {sets:arr,done:false,skip:false};}
+function getLog(d,i){
+  var k=exKey(d,i),n=DAYS[d].ex[i].sets;
+  if(!state.log[k]||!state.log[k].sets)state.log[k]=freshLog(n);
+  while(state.log[k].sets.length<n)state.log[k].sets.push({w:"",r:"",ok:false});
+  return state.log[k];
+}
+
+/* ====================== HELPERS ====================== */
+function num(v){var x=parseFloat(v);return isNaN(x)?0:x;}
+function better(a,b){ /* هل a أحسن من b */
+  if(!b)return true;
+  return num(a.w)>num(b.w)||(num(a.w)===num(b.w)&&num(a.r)>num(b.r));
+}
+function topOf(sets){
+  var t=null;
+  (sets||[]).forEach(function(s){if(num(s.w)>0&&(!t||better(s,t)))t={w:num(s.w),r:num(s.r)};});
+  return t;
+}
+function filledSets(sets){
+  return (sets||[]).filter(function(s){return num(s.w)>0;}).map(function(s){return {w:num(s.w),r:num(s.r)};});
+}
+function todayISO(){
+  var d=new Date(),m=d.getMonth()+1,dd=d.getDate();
+  return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd;
+}
+function fmtDate(iso){var p=(iso||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:iso;}
+function allTimeBest(id){
+  var b=null;
+  (state.history[id]||[]).forEach(function(h){var t=topOf(h.sets);if(t&&better(t,b)){b=t;b.date=h.date;}});
+  var cur=state.log[id]&&topOf(state.log[id].sets);
+  if(cur&&better(cur,b)){b=cur;b.date="now";}
+  return b;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ====================== STARS ====================== */
+(function(){
+  var box=document.getElementById("stars"),i,s;
+  for(i=0;i<45;i++){
+    s=document.createElement("i");
+    s.style.left=(Math.random()*100)+"%";
+    s.style.top=(Math.random()*100)+"%";
+    s.style.animationDelay=(Math.random()*3)+"s";
+    box.appendChild(s);
+  }
+})();
+
+/* ====================== TABS ====================== */
+var tabsBox=document.getElementById("tabs");
+function buildTabs(){
+  tabsBox.innerHTML="";
+  DAYS.forEach(function(d,idx){
+    var b=document.createElement("button");
+    b.className="tab"+(state.view==="day"&&idx===state.day?" active":"");
+    b.innerHTML='<span class="d en">'+d.en+'</span><span class="m">'+d.ar+
+      '</span><span class="pr"><b id="tabfill'+idx+'"></b></span>';
+    b.onclick=function(){state.view="day";state.day=idx;save();render();window.scrollTo(0,0);};
+    tabsBox.appendChild(b);
+  });
+  var h=document.createElement("button");
+  h.className="tab tab-hist"+(state.view==="hist"?" active":"");
+  h.innerHTML='<span class="d en">📊 LOG</span><span class="m">السجل</span><span class="pr"><b style="width:100%"></b></span>';
+  h.onclick=function(){state.view="hist";save();render();window.scrollTo(0,0);};
+  tabsBox.appendChild(h);
+  var act=tabsBox.querySelector(".tab.active");
+  if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest",inline:"center"});
+}
+function updateTabFills(){
+  DAYS.forEach(function(d,idx){
+    var f=document.getElementById("tabfill"+idx);
+    if(f)f.style.width=dayPct(idx)+"%";
+  });
+}
+function dayPct(d){
+  var ex=DAYS[d].ex,c=0,i;
+  for(i=0;i<ex.length;i++){var l=getLog(d,i);if(l.done||l.skip)c++;}
+  return Math.round(c/ex.length*100);
+}
+
+/* ====================== RENDER ====================== */
+var listBox=document.getElementById("exList"),
+    dayView=document.getElementById("dayView"),
+    histView=document.getElementById("histView");
+function render(){
+  buildTabs();
+  if(state.view==="hist"){
+    dayView.style.display="none";histView.style.display="block";
+    renderHistory();
+    return;
+  }
+  dayView.style.display="block";histView.style.display="none";
+  var d=state.day,day=DAYS[d];
+  document.getElementById("dayEn").textContent=day.en;
+  document.getElementById("dayAr").textContent=day.ar;
+  document.getElementById("dayMeta").textContent=(day.sub?day.sub+" • ":"")+day.ex.length+" تمارين";
+  listBox.innerHTML="";
+  day.ex.forEach(function(ex,i){
+    if(ex.grp)listBox.appendChild(groupHead(ex.grp));
+    listBox.appendChild(card(d,i,ex));
+  });
+  refreshProgress();
+}
+function groupHead(txt){
+  var el=document.createElement("div");
+  el.className="grp-head";
+  el.textContent=txt;
+  return el;
+}
+
+function card(d,i,ex){
+  var log=getLog(d,i),k=ex.id;
+  var el=document.createElement("section");
+  el.className="ex-card"+(log.done?" done":"")+(log.skip?" skipped":"");
+  var html="";
+  if(ex.ss==="next")html+='<div class="ss-band">⚡ Super Set — مع التمرين اللي بعده ⬇️</div>';
+  if(ex.ss==="prev")html+='<div class="ss-band">⚡ Super Set — مع التمرين اللي قبله ⬆️</div>';
+  html+='<div class="ex-head"><span class="ex-num en">'+(i+1)+'</span>'+
+    '<div style="flex:1"><div class="ex-name en">'+ex.n+'</div>'+
+    '<div class="ex-muscle">🎯 '+ex.m+'</div></div></div>';
+  if(ex.v){
+    html+='<a class="ex-video" href="https://www.youtube.com/watch?v='+ex.v+'" target="_blank" rel="noopener">'+
+      '<img src="https://i.ytimg.com/vi/'+ex.v+'/hqdefault.jpg" alt="'+esc(ex.n)+'" loading="lazy" '+
+      'onerror="this.src=\'https://i.ytimg.com/vi/'+ex.v+'/mqdefault.jpg\'">'+
+      '<span class="play"></span><span class="yt en"><b>▶</b> YOUTUBE</span></a>'+
+      '<div class="vid-hint"><span class="tri"></span> اضغط على الصورة لمشاهدة فيديو توضيحي للتمرين</div>';
+  }
+  html+='<div class="stats">'+
+    st("SETS",ex.sets)+st("REPS",ex.reps)+(ex.rpe?st("RPE",ex.rpe):"")+
+    (ex.time?st("TIME",ex.time):"")+st("REST",ex.rest)+
+    (ex.ss?'<div class="stat"><div class="k">TECHNIQUE</div><div class="v ss">Super Sets</div></div>':"")+
+  '</div>';
+  if(ex.tip)html+='<div class="tip-line">💡 '+ex.tip+'</div>';
+
+  /* آخر جلسة محفوظة + أقصى وزن */
+  var hist=state.history[k]||[],last=hist.length?topOf(hist[hist.length-1].sets):null,best=allTimeBest(k);
+  html+='<div class="sets-wrap">';
+  if(last||best){
+    html+='<div class="prev-line">';
+    if(last)html+='آخر جلسة: <b>'+last.w+' kg × '+last.r+'</b>';
+    if(last&&best)html+=' &nbsp;•&nbsp; ';
+    if(best)html+='🏆 أقصى وزن: <b>'+best.w+' kg × '+best.r+'</b>';
+    html+='</div>';
+  }
+  html+='<div class="pr-flash" id="pr-'+k+'">🏆 رقم شخصي جديد! New Personal Record</div>';
+  html+='<div class="sets-title">📋 سجّل مجاميعك <span class="en" style="color:#54637c">(kg / reps)</span></div>';
+  log.sets.forEach(function(s,j){
+    html+='<div class="set-row">'+
+      '<span class="set-idx en">'+(j+1)+'</span>'+
+      '<input type="number" inputmode="decimal" placeholder="الوزن kg" value="'+(s.w!==""?s.w:"")+'" data-f="w" data-i="'+i+'" data-j="'+j+'">'+
+      '<input type="number" inputmode="numeric" placeholder="العدّات" value="'+(s.r!==""?s.r:"")+'" data-f="r" data-i="'+i+'" data-j="'+j+'">'+
+      '<button class="set-ok'+(s.ok?" on":"")+'" data-ok="'+i+':'+j+'">'+(s.ok?"✔":"○")+'</button>'+
+    '</div>';
+  });
+  html+='</div>';
+  html+='<div class="ex-actions">'+
+    '<button class="btn btn-rest" data-rest="'+i+'">⏱ راحة '+ex.rest+'</button>'+
+    '<button class="btn btn-done'+(log.done?" on":"")+'" data-done="'+i+'">'+(log.done?"✔ مكتمل":"إتمام التمرين")+'</button>'+
+    '<button class="btn btn-skip'+(log.skip?" on":"")+'" data-skip="'+i+'">تخطّي</button>'+
+  '</div>';
+  el.innerHTML=html;
+  return el;
+}
+function st(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v en">'+v+'</div></div>';}
+
+function refreshProgress(){
+  var p=dayPct(state.day);
+  document.getElementById("dayBarFill").style.width=p+"%";
+  document.getElementById("dayPct").textContent=p+"%";
+  updateTabFills();
+}
+
+/* ====================== DAY EVENTS ====================== */
+listBox.addEventListener("input",function(e){
+  var t=e.target;if(!t.dataset||!t.dataset.f)return;
+  var i=+t.dataset.i,j=+t.dataset.j,log=getLog(state.day,i);
+  log.sets[j][t.dataset.f]=t.value;
+  save();
+});
+listBox.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;
+  var d=state.day;
+  if(t.dataset.ok){
+    var p=t.dataset.ok.split(":"),i=+p[0],j=+p[1],log=getLog(d,i),isPR=false;
+    log.sets[j].ok=!log.sets[j].ok;
+    if(log.sets[j].ok)isPR=checkPR(d,i,log.sets[j]);
+    save();render();
+    if(isPR){var f=document.getElementById("pr-"+exKey(d,i));if(f)f.classList.add("show");}
+  }else if(t.dataset.done!==undefined){
+    var l2=getLog(d,+t.dataset.done);
+    l2.done=!l2.done;if(l2.done)l2.skip=false;
+    save();render();
+  }else if(t.dataset.skip!==undefined){
+    var l3=getLog(d,+t.dataset.skip);
+    l3.skip=!l3.skip;if(l3.skip)l3.done=false;
+    save();render();
+  }else if(t.dataset.rest!==undefined){
+    var ex=DAYS[d].ex[+t.dataset.rest];
+    startTimer(ex.restS,ex.n);
+  }
+});
+
+function checkPR(d,i,s){
+  var w=num(s.w),r=num(s.r);
+  if(!w||!r)return false;
+  var k=exKey(d,i),prevBest=null;
+  (state.history[k]||[]).forEach(function(h){var t=topOf(h.sets);if(t&&better(t,prevBest))prevBest=t;});
+  if(state.best[k]&&better(state.best[k],prevBest))prevBest=state.best[k];
+  if(better({w:w,r:r},prevBest)){state.best[k]={w:w,r:r};return true;}
+  return false;
+}
+
+/* ====================== NEW SESSION ====================== */
+document.getElementById("newSession").addEventListener("click",function(){
+  var d=state.day,day=DAYS[d],date=todayISO(),saved=0;
+  var anyData=day.ex.some(function(ex,i){return filledSets(getLog(d,i).sets).length>0;});
+  if(!anyData){toast("مفيش أوزان متسجلة في اليوم ده لسه");return;}
+  if(!confirm("هيتحفظ اللي سجلته في "+day.en+" بتاريخ "+fmtDate(date)+" في صفحة السجل، والخانات هتتفضّى لجلسة جديدة. متأكد؟"))return;
+  day.ex.forEach(function(ex,i){
+    var sets=filledSets(getLog(d,i).sets);
+    if(sets.length){
+      var arr=state.history[ex.id]=state.history[ex.id]||[];
+      var same=arr.length&&arr[arr.length-1].date===date?arr[arr.length-1]:null;
+      if(same)same.sets=sets; else arr.push({date:date,sets:sets});
+      saved++;
+    }
+    state.log[ex.id]=freshLog(ex.sets);
+  });
+  save();render();window.scrollTo(0,0);
+  toast("✔ اتحفظت "+saved+" تمارين في السجل");
+});
+
+/* ====================== HISTORY PAGE ====================== */
+var histList=document.getElementById("histList"),openHist={};
+function renderHistory(){
+  var sessions={},withData=0,html="";
+  Object.keys(state.history).forEach(function(k){(state.history[k]||[]).forEach(function(h){sessions[h.date]=1;});});
+  DAYS.forEach(function(day,d){
+    html+='<div class="h-dayhead"><span class="en">'+day.en+'</span> — '+day.ar+'</div>';
+    day.ex.forEach(function(ex){
+      var hist=state.history[ex.id]||[],best=allTimeBest(ex.id),cur=state.log[ex.id]&&filledSets(state.log[ex.id].sets);
+      if(best)withData++;
+      var isOpen=!!openHist[ex.id];
+      html+='<div class="h-card'+(best?"":" empty")+(isOpen?" open":"")+'">'+
+        '<button class="h-top" data-h="'+ex.id+'"'+(best?"":" disabled")+'>'+
+          '<div class="h-info"><div class="h-name en">'+ex.n+'</div>'+
+          '<div class="h-sub">'+ex.m+' • '+(hist.length?hist.length+' جلسة محفوظة':'لسه مفيش جلسات محفوظة')+'</div></div>'+
+          (best?'<div class="h-best"><div class="lbl">🏆 أقصى وزن</div><div class="val en">'+best.w+'<small> kg</small></div>'+
+            '<div class="rp en">× '+best.r+' reps</div><div class="dt">'+(best.date==="now"?"الجلسة الحالية":fmtDate(best.date))+'</div></div>'
+               :'<div class="h-none">—</div>')+
+        '</button>';
+      if(isOpen&&best){
+        html+='<div class="h-body">'+chartSVG(hist,cur)+'<div class="h-rows">';
+        if(cur&&cur.length){
+          html+='<div class="h-row now"><span class="d">الحالية</span><span class="s en">'+setsTxt(cur)+'</span><span></span></div>';
+        }
+        hist.slice().reverse().forEach(function(h,ri){
+          var idx=hist.length-1-ri,t=topOf(h.sets);
+          html+='<div class="h-row"><span class="d en">'+fmtDate(h.date)+'</span>'+
+            '<span class="s en">'+setsTxt(h.sets)+(t&&best&&t.w===best.w&&t.r===best.r?' 🏆':'')+'</span>'+
+            '<button class="h-del" data-del="'+ex.id+':'+idx+'" title="حذف">✕</button></div>';
+        });
+        html+='</div></div>';
+      }
+      html+='</div>';
+    });
+  });
+  document.getElementById("hStats").innerHTML=
+    '<div><b class="en">'+Object.keys(sessions).length+'</b><span>أيام تمرين محفوظة</span></div>'+
+    '<div><b class="en">'+withData+'</b><span>تمارين ليها أرقام</span></div>';
+  histList.innerHTML=html;
+}
+function setsTxt(sets){return sets.map(function(s){return s.w+'×'+(s.r||"-");}).join("  ·  ");}
+
+function chartSVG(hist,cur){
+  var pts=hist.map(function(h){var t=topOf(h.sets);return {y:t?t.w:0,l:fmtDate(h.date).slice(0,5)};});
+  if(cur&&cur.length){var t=topOf(cur);if(t)pts.push({y:t.w,l:"الآن",now:true});}
+  pts=pts.filter(function(p){return p.y>0;});
+  if(!pts.length)return "";
+  if(pts.length===1)return '<div class="h-chart-note">📈 الرسم البياني هيظهر لما يبقى عندك جلستين أو أكتر</div>';
+  var W=340,H=160,pl=34,pr=14,pt=16,pb=28,ys=pts.map(function(p){return p.y;}),
+      mn=Math.min.apply(null,ys),mx=Math.max.apply(null,ys);
+  if(mn===mx){mn-=5;mx+=5;} else {var pad=(mx-mn)*.15;mn=Math.max(0,mn-pad);mx+=pad;}
+  function X(i){return pl+i*(W-pl-pr)/(pts.length-1);}
+  function Y(v){return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));}
+  var line="",area="",dots="",labels="",grid="",i,step=Math.ceil(pts.length/6);
+  for(i=0;i<pts.length;i++){
+    line+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(pts[i].y).toFixed(1);
+    dots+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(pts[i].y).toFixed(1)+'" r="'+(pts[i].now?4.5:3.5)+'" fill="'+(pts[i].now?"#FFE23D":"#2FD9F5")+'" stroke="#0E1117" stroke-width="1.5"/>';
+    if(i%step===0||i===pts.length-1)
+      labels+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9.5" fill="#8FA0B8">'+pts[i].l+'</text>';
+  }
+  area=line+"L"+X(pts.length-1).toFixed(1)+" "+(H-pb)+"L"+X(0).toFixed(1)+" "+(H-pb)+"Z";
+  [mn,(mn+mx)/2,mx].forEach(function(v){
+    var y=Y(v).toFixed(1);
+    grid+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#243044" stroke-dasharray="3 4"/>'+
+      '<text x="'+(pl-6)+'" y="'+(+y+3)+'" text-anchor="end" font-size="9.5" fill="#8FA0B8">'+Math.round(v)+'</text>';
+  });
+  return '<div class="h-chart"><div class="h-chart-t">📈 تطور أقصى وزن في كل جلسة <span class="en">(kg)</span></div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="direction:ltr" font-family="Chakra Petch,sans-serif">'+
+    '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FD9F5" stop-opacity=".35"/><stop offset="1" stop-color="#2FD9F5" stop-opacity="0"/></linearGradient></defs>'+
+    grid+'<path d="'+area+'" fill="url(#hg)"/><path d="'+line+'" fill="none" stroke="#2FD9F5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+
+    dots+labels+'</svg></div>';
+}
+
+histList.addEventListener("click",function(e){
+  var del=e.target.closest("button[data-del]");
+  if(del){
+    var p=del.dataset.del.split(":"),arr=state.history[p[0]];
+    if(arr&&confirm("تحذف جلسة "+fmtDate(arr[+p[1]].date)+" من السجل؟")){
+      arr.splice(+p[1],1);if(!arr.length)delete state.history[p[0]];
+      delete state.best[p[0]];save();renderHistory();
+    }
+    return;
+  }
+  var top=e.target.closest("button[data-h]");
+  if(top){var id=top.dataset.h;openHist[id]=!openHist[id];renderHistory();}
+});
+
+/* ====================== BACKUP ====================== */
+document.getElementById("btnExport").addEventListener("click",function(){
+  var data=JSON.stringify({app:"ahmed-saber-workout",v:2,exported:new Date().toISOString(),state:state},null,1);
+  var name="workout-backup-"+todayISO()+".json",file=null;
+  function download(){
+    var blob=new Blob([data],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    toast("✔ اتعمل تنزيل ملف النسخة الاحتياطية");
+  }
+  try{file=new File([data],name,{type:"application/json"});}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:"نسخة احتياطية — نظام التمرين"})
+      .then(function(){toast("✔ النسخة الاحتياطية اتحفظت");})
+      .catch(function(err){if(!err||err.name!=="AbortError")download();});
+  }else download();
+});
+var fileIn=document.getElementById("fileImport");
+document.getElementById("btnImport").addEventListener("click",function(){fileIn.value="";fileIn.click();});
+fileIn.addEventListener("change",function(){
+  var f=fileIn.files&&fileIn.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var obj=JSON.parse(rd.result),s=obj&&obj.state;
+      if(!s||typeof s!=="object"||typeof s.log!=="object")throw new Error("bad");
+      if(!confirm("استيراد النسخة دي هيستبدل كل بياناتك الحالية. تكمل؟"))return;
+      state=normalize(s);state.view="hist";save();render();
+      toast("✔ اتسترجعت البيانات بنجاح");
+    }catch(err){toast("⚠️ الملف ده مش نسخة احتياطية صالحة");}
+  };
+  rd.readAsText(f);
+});
+
+/* ====================== TOAST ====================== */
+var toastEl=document.getElementById("toast"),toastT=null;
+function toast(msg){
+  toastEl.textContent=msg;toastEl.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show");},2600);
+}
+
+/* ====================== REST TIMER ====================== */
+var tbar=document.getElementById("timerbar"),
+    tTime=document.getElementById("tbTime"),
+    tFill=document.getElementById("tbFill"),
+    tLabel=document.getElementById("tbLabel"),
+    timer=null,total=0,left=0;
+
+function startTimer(sec,label){
+  clearInterval(timer);
+  total=sec;left=sec;
+  tLabel.textContent="⏱ راحة — "+(label||"");
+  tbar.classList.add("show");
+  tick();
+  timer=setInterval(function(){
+    left--;
+    if(left<=0){
+      clearInterval(timer);left=0;tick();
+      tTime.textContent="GO!";
+      tLabel.textContent="🔥 يلا! المجموعة الجاية";
+      if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);
+      beep();
+      setTimeout(hideTimer,2500);
+      return;
+    }
+    tick();
+  },1000);
+}
+function tick(){
+  var m=Math.floor(left/60),s=left%60;
+  tTime.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  tFill.style.width=(total?left/total*100:0)+"%";
+}
+function hideTimer(){clearInterval(timer);tbar.classList.remove("show");}
+document.getElementById("tbClose").onclick=hideTimer;
+tbar.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-s]");
+  if(b)startTimer(+b.dataset.s,"");
+});
+function beep(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext,ctx=new AC(),
+        o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";o.frequency.value=880;
+    g.gain.setValueAtTime(.001,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.3,ctx.currentTime+.02);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);
+    o.connect(g);g.connect(ctx.destination);
+    o.start();o.stop(ctx.currentTime+.65);
+  }catch(e){}
+}
+
+/* ====================== PWA ====================== */
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+}
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){});}
+(function(){
+  var tip=document.getElementById("installTip"),deferred=null,
+      standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches),
+      ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
+      dismissed=false;
+  try{dismissed=localStorage.getItem("as_install_x")==="1";}catch(e){}
+  if(standalone||dismissed)return;
+  if(ios)tip.classList.add("show");
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();deferred=e;
+    document.getElementById("installTxt").textContent="تقدر تثبّته كتطبيق على موبايلك بضغطة واحدة:";
+    tip.classList.add("show","android");
+  });
+  document.getElementById("installGo").onclick=function(){
+    if(!deferred)return;deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;tip.classList.remove("show");});
+  };
+  document.getElementById("installX").onclick=function(){
+    tip.classList.remove("show");try{localStorage.setItem("as_install_x","1");}catch(e){}
+  };
+})();
+
+/* ====================== INIT ====================== */
+save();
+render();
+})();
+</script>
+
+</body>
+</html>
