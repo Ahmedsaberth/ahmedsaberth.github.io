@@ -1,6 +1,6 @@
 /* Service Worker — نظام التمرين | Ahmed Saber
    لما تعدّل index.html ارفع رقم VERSION عشان الموبايل ياخد النسخة الجديدة */
-const VERSION = 'as-workout-v1';
+const VERSION = 'as-workout-v2';
 const RUNTIME = 'as-runtime';
 const SHELL = [
   './', './index.html', './manifest.json',
@@ -37,6 +37,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin === location.origin && url.pathname.startsWith('/apartment-3d/')) return; /* صفحة مستقلة: سيبها للمتصفح */
 
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req)); return; }
 
